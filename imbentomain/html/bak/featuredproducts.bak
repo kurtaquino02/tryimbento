@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Featured – Imbento Masagana</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:#5B21B6; --brand-light:#7C3AED; --gold:#F59E0B;
+  --dark:#0F0A1E; --surface:#F9F7FF; --text:#1A1033; --muted:#6B6280;
+  --white:#fff; --border:#EDE9FE; --green:#059669; --red:#EF4444;
+  --cream:#FBF8F2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+.announce{background:var(--gold);color:var(--dark);text-align:center;padding:8px 16px;font-size:13px;font-weight:500;}
+nav{background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(91,33,182,0.07);}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px 32px;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--brand);text-decoration:none;flex-shrink:0;}
+.logo span{color:var(--gold);}
+.search-bar{flex:1;max-width:440px;display:flex;align-items:center;background:var(--surface);border:1.5px solid #DDD6FE;border-radius:50px;padding:9px 18px;gap:8px;transition:all 0.2s;}
+.search-bar:focus-within{border-color:var(--brand-light);box-shadow:0 0 0 3px #EDE9FE;}
+.search-bar input{border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;width:100%;outline:none;}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.btn-ghost{background:none;border:1.5px solid #DDD6FE;border-radius:50px;padding:8px 16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--brand);cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{background:#F5F3FF;}
+.btn-solid{background:var(--brand);border:none;border-radius:50px;padding:9px 20px;font-size:13px;font-weight:500;color:white;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.btn-solid:hover{background:var(--brand-light);}
+.cart-btn{width:40px;height:40px;background:var(--brand);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all 0.2s;}
+.cart-btn:hover{background:var(--brand-light);transform:scale(1.05);}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--dark);font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.subnav{background:var(--brand);padding:0 32px;}
+.subnav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:4px;}
+.subnav a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:13px;font-weight:500;padding:11px 14px;border-radius:8px;transition:all 0.2s;white-space:nowrap;}
+.subnav a:hover,.subnav a.active{color:white;background:rgba(255,255,255,0.15);}
+.verify-btn{margin-left:auto;background:var(--gold) !important;color:var(--dark) !important;font-weight:700 !important;border-radius:50px !important;padding:7px 18px !important;}
+
+/* MASTHEAD */
+.masthead{background:var(--dark);padding:60px 32px 0;position:relative;overflow:hidden;}
+.masthead::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 80% 50%,rgba(91,33,182,0.3) 0%,transparent 70%),radial-gradient(ellipse 300px 300px at 20% 80%,rgba(245,158,11,0.15) 0%,transparent 60%);pointer-events:none;}
+.masthead-watermark{position:absolute;top:-20px;left:-10px;font-family:'Playfair Display',serif;font-size:220px;font-weight:900;color:rgba(255,255,255,0.02);letter-spacing:-8px;pointer-events:none;line-height:1;user-select:none;}
+.masthead-inner{max-width:1280px;margin:0 auto;position:relative;z-index:1;}
+.masthead-label{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.35);color:var(--gold);font-size:11px;font-weight:700;padding:6px 16px;border-radius:50px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px;}
+.masthead-grid{display:grid;grid-template-columns:1fr 420px;gap:0;align-items:end;min-height:420px;}
+.masthead-left{padding-bottom:52px;}
+.issue-line{font-size:12px;font-weight:500;letter-spacing:0.15em;color:rgba(255,255,255,0.35);text-transform:uppercase;margin-bottom:16px;}
+.masthead-title{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;color:white;line-height:0.95;letter-spacing:-2px;margin-bottom:20px;}
+.masthead-title em{font-style:italic;color:var(--gold);}
+.masthead-desc{font-size:16px;color:rgba(255,255,255,0.55);line-height:1.7;max-width:480px;margin-bottom:32px;}
+.masthead-meta{display:flex;align-items:center;gap:24px;}
+.meta-stat{text-align:left;}
+.meta-stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:white;letter-spacing:-1px;}
+.meta-stat-num sup{font-size:14px;color:var(--gold);}
+.meta-stat-label{font-size:11px;color:rgba(255,255,255,0.4);margin-top:1px;}
+.meta-divider{width:1px;height:36px;background:rgba(255,255,255,0.12);}
+.masthead-spotlight{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;}
+.spotlight-card{background:linear-gradient(180deg,rgba(255,255,255,0.06) 0%,rgba(255,255,255,0.12) 100%);border:1px solid rgba(255,255,255,0.12);border-bottom:none;border-radius:24px 24px 0 0;padding:32px 32px 0;width:100%;backdrop-filter:blur(10px);position:relative;overflow:hidden;}
+.spotlight-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.spotlight-badge{position:absolute;top:18px;right:18px;background:var(--gold);color:var(--dark);font-size:10px;font-weight:800;padding:5px 12px;border-radius:50px;letter-spacing:0.08em;text-transform:uppercase;}
+.spotlight-emoji{font-size:100px;display:block;text-align:center;margin-bottom:20px;filter:drop-shadow(0 16px 32px rgba(0,0,0,0.4));animation:float 3.5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.spotlight-info{padding-bottom:24px;}
+.spotlight-cat{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:6px;}
+.spotlight-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:white;margin-bottom:4px;line-height:1.2;}
+.spotlight-seller{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:14px;}
+.spotlight-price-row{display:flex;align-items:center;justify-content:space-between;}
+.spotlight-price{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:white;}
+.spotlight-old{font-size:13px;color:rgba(255,255,255,0.35);text-decoration:line-through;margin-left:6px;}
+.spotlight-actions{display:flex;gap:8px;}
+.btn-spotlight{background:var(--gold);border:none;border-radius:50px;padding:10px 22px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--dark);cursor:pointer;transition:all 0.2s;}
+.btn-spotlight:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,0.4);}
+.btn-wish-spot{width:40px;height:40px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+.btn-wish-spot:hover{background:rgba(255,255,255,0.18);}
+
+/* TICKER */
+.edition-strip{background:var(--gold);padding:0 32px;overflow:hidden;white-space:nowrap;}
+.edition-ticker{display:inline-flex;gap:40px;padding:10px 0;animation:ticker 28s linear infinite;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark);}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:flex;align-items:center;gap:10px;}
+.ticker-dot{width:5px;height:5px;background:var(--dark);border-radius:50%;opacity:0.4;}
+
+/* SECTIONS */
+.section{max-width:1280px;margin:0 auto;padding:60px 32px;}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--brand);margin-bottom:6px;}
+.section-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--dark);letter-spacing:-0.5px;line-height:1.1;}
+.section-title em{font-style:italic;color:var(--brand);}
+.view-all-link{display:flex;align-items:center;gap:6px;color:var(--brand);font-size:13px;font-weight:600;text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:2px;transition:all 0.2s;cursor:pointer;white-space:nowrap;}
+.view-all-link:hover{border-bottom-color:var(--brand);}
+
+/* BENTO */
+.bento-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:280px 280px;gap:16px;}
+.bento-card{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;transition:all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);}
+.bento-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(91,33,182,0.16);}
+.bento-card:hover .bc-overlay{opacity:1;}
+.bento-card:hover .bc-cta{transform:translate(-50%,-50%);opacity:1;}
+.bento-card:hover .bc-emoji{transform:scale(1.1) rotate(-4deg);}
+.bento-1{grid-column:span 5;background:linear-gradient(160deg,#0F0A1E,#2D1B69);}
+.bento-2{grid-column:span 4;background:linear-gradient(160deg,#052E16,#166534);}
+.bento-3{grid-column:span 3;background:linear-gradient(160deg,#1C0A00,#7C2D12);}
+.bento-4{grid-column:span 3;background:linear-gradient(160deg,#1E1B4B,#3730A3);}
+.bento-5{grid-column:span 5;background:linear-gradient(160deg,#0C0A0A,#1F1F1F);}
+.bento-6{grid-column:span 4;background:linear-gradient(160deg,#2D0A3A,#7E22CE);}
+.bc-emoji{position:absolute;font-size:80px;right:20px;bottom:80px;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.4));transition:transform 0.3s;}
+.bento-1 .bc-emoji{font-size:100px;right:28px;bottom:90px;}
+.bento-5 .bc-emoji{font-size:90px;}
+.bc-content{position:absolute;bottom:0;left:0;right:0;padding:20px 22px;background:linear-gradient(0deg,rgba(0,0,0,0.75) 0%,transparent 100%);}
+.bc-eyebrow{font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+.bc-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:white;line-height:1.2;margin-bottom:6px;}
+.bento-1 .bc-name{font-size:22px;}
+.bc-price-row{display:flex;align-items:center;justify-content:space-between;}
+.bc-price{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--gold);}
+.bc-badge{background:rgba(255,255,255,0.15);color:white;font-size:10px;font-weight:700;padding:3px 9px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);}
+.bc-overlay{position:absolute;inset:0;background:rgba(91,33,182,0.25);opacity:0;transition:opacity 0.3s;}
+.bc-cta{position:absolute;top:50%;left:50%;transform:translate(-50%,calc(-50% + 10px));opacity:0;background:white;color:var(--brand);border:none;border-radius:50px;padding:10px 22px;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:all 0.3s;white-space:nowrap;z-index:2;}
+.bc-cta:hover{background:var(--brand);color:white;}
+
+/* CATEGORY CHIPS */
+.cat-feature-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+.cat-feature-row::-webkit-scrollbar{display:none;}
+.cat-chip{display:flex;align-items:center;gap:8px;background:white;border:1.5px solid var(--border);border-radius:50px;padding:10px 20px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;white-space:nowrap;transition:all 0.2s;text-decoration:none;flex-shrink:0;}
+.cat-chip:hover,.cat-chip.active{background:var(--brand);color:white;border-color:var(--brand);box-shadow:0 4px 14px rgba(91,33,182,0.2);}
+.cat-chip .ce{font-size:18px;}
+
+/* FEAT GRID */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.feat-card{background:white;border-radius:22px;border:1.5px solid var(--border);overflow:hidden;cursor:pointer;transition:all 0.25s;position:relative;}
+.feat-card:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(91,33,182,0.12);border-color:#DDD6FE;}
+.feat-card.large{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;}
+.fc-img{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;transition:font-size 0.3s;}
+.feat-card:hover .fc-img{font-size:74px;}
+.feat-card.large .fc-img{aspect-ratio:unset;font-size:90px;}
+.feat-card.large:hover .fc-img{font-size:104px;}
+.fc-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;}
+.fc-badge{font-size:10px;font-weight:700;padding:4px 10px;border-radius:50px;width:fit-content;letter-spacing:0.04em;}
+.fc-badge.sale{background:var(--red);color:white;}
+.fc-badge.new{background:var(--brand);color:white;}
+.fc-badge.top{background:var(--gold);color:var(--dark);}
+.fc-hover-btns{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateX(8px);transition:all 0.2s;}
+.feat-card:hover .fc-hover-btns{opacity:1;transform:translateX(0);}
+.fc-hover-btn{width:34px;height:34px;background:white;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.15s;}
+.fc-hover-btn:hover{background:#F5F3FF;border-color:#DDD6FE;}
+.fc-info{padding:16px 18px 20px;}
+.feat-card.large .fc-info{display:flex;flex-direction:column;justify-content:center;padding:28px;}
+.fc-cat{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;}
+.fc-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.3;}
+.feat-card.large .fc-name{font-size:22px;margin-bottom:10px;line-height:1.2;}
+.fc-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;display:none;}
+.feat-card.large .fc-desc{display:block;}
+.fc-stars{color:var(--gold);font-size:12px;margin-bottom:10px;}
+.fc-stars span{color:var(--muted);font-size:11px;}
+.fc-seller{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:12px;}
+.fc-seller-dot{width:5px;height:5px;background:var(--green);border-radius:50%;}
+.fc-footer{display:flex;align-items:center;justify-content:space-between;}
+.fc-price-old{font-size:12px;color:var(--muted);text-decoration:line-through;}
+.fc-price{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--dark);line-height:1.1;}
+.feat-card.large .fc-price{font-size:28px;}
+.fc-add-btn{background:var(--brand);border:none;border-radius:12px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:white;transition:all 0.2s;}
+.fc-add-btn:hover{background:var(--brand-light);transform:scale(1.08);}
+.feat-card.large .fc-add-btn{width:auto;padding:12px 24px;border-radius:50px;gap:8px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;}
+
+/* DEAL BANNER */
+.deal-banner{background:linear-gradient(135deg,var(--dark) 0%,#3B0F8C 60%,var(--brand) 100%);border-radius:24px;padding:40px 48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;overflow:hidden;}
+.deal-banner::before{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(245,158,11,0.2) 0%,transparent 65%);right:-80px;top:-100px;pointer-events:none;}
+.deal-banner-left{position:relative;z-index:1;}
+.deal-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.deal-title{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:white;line-height:1;letter-spacing:-1px;margin-bottom:10px;}
+.deal-title em{font-style:italic;color:var(--gold);}
+.deal-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:24px;max-width:480px;}
+.deal-code{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border:1.5px dashed rgba(255,255,255,0.25);border-radius:12px;padding:10px 18px;}
+.deal-code-label{font-size:12px;color:rgba(255,255,255,0.5);}
+.deal-code-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;letter-spacing:0.1em;}
+.deal-copy{background:var(--gold);color:var(--dark);border:none;border-radius:8px;padding:6px 14px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.deal-copy:hover{transform:scale(1.05);}
+.deal-right{position:relative;z-index:1;}
+.countdown{display:flex;gap:12px;}
+.cd-block{text-align:center;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:16px 20px;min-width:80px;backdrop-filter:blur(8px);}
+.cd-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:white;line-height:1;letter-spacing:-1px;}
+.cd-label{font-size:10px;color:rgba(255,255,255,0.45);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;}
+.cd-sep{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:rgba(255,255,255,0.25);align-self:center;margin-top:-8px;}
+
+/* STORY GRID */
+.story-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:20px;}
+.story-card{border-radius:22px;overflow:hidden;background:white;border:1.5px solid var(--border);cursor:pointer;transition:all 0.25s;}
+.story-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(91,33,182,0.12);border-color:#DDD6FE;}
+.story-img{aspect-ratio:16/9;background:linear-gradient(135deg,var(--dark),#2D1B69);display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;overflow:hidden;}
+.story-card:nth-child(2) .story-img{background:linear-gradient(135deg,#052E16,var(--green));}
+.story-card:nth-child(3) .story-img{background:linear-gradient(135deg,#1C0A00,#B45309);}
+.story-img-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.5) 0%,transparent 60%);}
+.story-img-tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);color:white;font-size:10px;font-weight:700;padding:4px 10px;border-radius:50px;letter-spacing:0.08em;text-transform:uppercase;}
+.story-body{padding:20px;}
+.story-meta{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--brand);margin-bottom:8px;}
+.story-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--dark);line-height:1.3;margin-bottom:8px;}
+.story-card:first-child .story-title{font-size:22px;}
+.story-excerpt{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.story-footer{display:flex;align-items:center;justify-content:space-between;}
+.story-inventor{display:flex;align-items:center;gap:8px;}
+.si-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-light));display:flex;align-items:center;justify-content:center;font-size:13px;}
+.si-name{font-size:12px;font-weight:600;color:var(--text);}
+.si-loc{font-size:10px;color:var(--muted);}
+.story-read-more{font-size:12px;font-weight:600;color:var(--brand);text-decoration:none;}
+.story-read-more:hover{text-decoration:underline;}
+
+/* SELLERS */
+.sellers-row{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+.sellers-row::-webkit-scrollbar{display:none;}
+.seller-card{background:white;border-radius:20px;border:1.5px solid var(--border);padding:22px;min-width:200px;flex-shrink:0;text-align:center;cursor:pointer;transition:all 0.2s;}
+.seller-card:hover{border-color:#DDD6FE;box-shadow:0 8px 24px rgba(91,33,182,0.1);transform:translateY(-3px);}
+.seller-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-light));display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;}
+.seller-card:nth-child(2) .seller-avatar{background:linear-gradient(135deg,#052E16,var(--green));}
+.seller-card:nth-child(3) .seller-avatar{background:linear-gradient(135deg,#92400E,var(--gold));}
+.seller-card:nth-child(4) .seller-avatar{background:linear-gradient(135deg,#7C2D12,#DC2626);}
+.seller-card:nth-child(5) .seller-avatar{background:linear-gradient(135deg,#1E1B4B,#4338CA);}
+.seller-card:nth-child(6) .seller-avatar{background:linear-gradient(135deg,#0C4A6E,#0EA5E9);}
+.seller-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:3px;}
+.seller-loc{font-size:11px;color:var(--muted);margin-bottom:8px;}
+.seller-stats{display:flex;justify-content:center;gap:14px;}
+.ss{font-size:11px;color:var(--muted);}
+.ss strong{display:block;font-size:14px;font-weight:700;color:var(--text);}
+.seller-badge{display:inline-flex;align-items:center;gap:4px;background:#F5F3FF;color:var(--brand);font-size:10px;font-weight:700;padding:3px 10px;border-radius:50px;margin-top:10px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--dark);color:white;padding:13px 18px;border-radius:14px;font-size:13px;font-weight:500;z-index:500;display:flex;align-items:center;gap:9px;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.bento-card,.feat-card,.story-card,.seller-card{animation:fadeUp 0.5s ease both;}
+.bento-card:nth-child(1){animation-delay:0.05s;}
+.bento-card:nth-child(2){animation-delay:0.1s;}
+.bento-card:nth-child(3){animation-delay:0.15s;}
+.bento-card:nth-child(4){animation-delay:0.05s;}
+.bento-card:nth-child(5){animation-delay:0.1s;}
+.bento-card:nth-child(6){animation-delay:0.15s;}
+.feat-card:nth-child(1){animation-delay:0.04s;}
+.feat-card:nth-child(2){animation-delay:0.08s;}
+.feat-card:nth-child(3){animation-delay:0.12s;}
+.feat-card:nth-child(4){animation-delay:0.16s;}
+.feat-card:nth-child(5){animation-delay:0.20s;}
+</style>
+</head>
+<body>
+
+<div class="announce">🌟 &nbsp;Featured picks updated every week &nbsp;|&nbsp; Use code <strong>PINOY2026</strong> for 10% off</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="imbento-redesign.html" class="logo">IMBENTO<span>.</span></a>
+    <div class="search-bar">
+      <svg width="15" height="15" fill="none" stroke="#6B6280" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search Filipino-made products...">
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="window.location='imbento-auth.html'">Login</button>
+      <button class="btn-solid" onclick="window.location='imbento-auth.html'">Sign Up</button>
+      <button class="cart-btn" onclick="window.location='imbento-product.html'">
+        <svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <div class="cart-badge" id="cartCount">0</div>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="imbento-redesign.html">🏠 Home</a>
+    <a href="imbento-wishlist.html">❤️ Wishlist</a>
+    <a href="imbento-orders.html">📦 Track Order</a>
+    <a href="imbento-order-history.html">🕐 Order History</a>
+    <a href="#" class="active">⭐ Featured</a>
+    <a href="imbento-category.html">🔥 Best Sellers</a>
+    <a href="imbento-category.html">✨ New Products</a>
+    <a href="imbento-affiliate.html" class="verify-btn">✅ Verify Member</a>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-watermark">FEATURED</div>
+  <div class="masthead-inner">
+    <div class="masthead-label">⭐ Weekly Edition</div>
+    <div class="masthead-grid">
+      <div class="masthead-left">
+        <div class="issue-line">Vol. 08 · February 2026 · Issue #34</div>
+        <h1 class="masthead-title">The Best of<br><em>Filipino</em><br>Innovation</h1>
+        <p class="masthead-desc">Hand-picked every week by our editorial team — the most exciting, creative, and useful products made right here in the Philippines by our brilliant local inventors.</p>
+        <div class="masthead-meta">
+          <div class="meta-stat"><div class="meta-stat-num">34<sup>th</sup></div><div class="meta-stat-label">Weekly Edition</div></div>
+          <div class="meta-divider"></div>
+          <div class="meta-stat"><div class="meta-stat-num">18</div><div class="meta-stat-label">Products Curated</div></div>
+          <div class="meta-divider"></div>
+          <div class="meta-stat"><div class="meta-stat-num">6</div><div class="meta-stat-label">Inventor Stories</div></div>
+          <div class="meta-divider"></div>
+          <div class="meta-stat"><div class="meta-stat-num">3</div><div class="meta-stat-label">Flash Deals</div></div>
+        </div>
+      </div>
+      <div class="masthead-spotlight">
+        <div class="spotlight-card">
+          <div class="spotlight-badge">⭐ Editor's Pick</div>
+          <span class="spotlight-emoji">⚠️</span>
+          <div class="spotlight-info">
+            <div class="spotlight-cat">🏠 Home & Decor Maintenance</div>
+            <div class="spotlight-name">Safety Wet Floor Sign</div>
+            <div class="spotlight-seller">By SafetyPro PH · Quezon City</div>
+            <div class="spotlight-price-row">
+              <div><span class="spotlight-price">₱700</span><span class="spotlight-old">₱1,200</span></div>
+              <div class="spotlight-actions">
+                <button class="btn-wish-spot" onclick="wishItem(this)">♡</button>
+                <button class="btn-spotlight" onclick="addToCart()">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="edition-strip">
+  <div class="edition-ticker">
+    <span class="ticker-item">⭐ Editor's Pick: Safety Wet Floor Sign <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🏆 Best Seller: Herbal Muscle Balm <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🆕 New This Week: Solar Garden Lamp <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🔥 Flash Deal: 42% off Bamboo Organizer <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🇵🇭 500+ Filipino inventors and counting <span class="ticker-dot"></span></span>
+    <span class="ticker-item">💳 Free shipping above ₱999 <span class="ticker-dot"></span></span>
+    <span class="ticker-item">⭐ Editor's Pick: Safety Wet Floor Sign <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🏆 Best Seller: Herbal Muscle Balm <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🆕 New This Week: Solar Garden Lamp <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🔥 Flash Deal: 42% off Bamboo Organizer <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🇵🇭 500+ Filipino inventors and counting <span class="ticker-dot"></span></span>
+    <span class="ticker-item">💳 Free shipping above ₱999 <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- BENTO PICKS -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🎯 Curated Selection</div>
+      <h2 class="section-title">Picks of the <em>Week</em></h2>
+    </div>
+    <a class="view-all-link" href="imbento-category.html">Browse All Products →</a>
+  </div>
+  <div class="bento-grid">
+    <div class="bento-card bento-1" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">⚠️</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🏠 Home & Decor</div>
+        <div class="bc-name">Safety Wet Floor Sign</div>
+        <div class="bc-price-row"><div class="bc-price">₱700</div><div class="bc-badge">−42%</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-2" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">🌿</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🌿 Health</div>
+        <div class="bc-name">Herbal Muscle Balm</div>
+        <div class="bc-price-row"><div class="bc-price">₱450</div><div class="bc-badge">Best Seller</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-3" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">🧹</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🧹 Cleaning</div>
+        <div class="bc-name">Eco Mop Set</div>
+        <div class="bc-price-row"><div class="bc-price">₱550</div><div class="bc-badge">New</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-4" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">📦</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">📦 Storage</div>
+        <div class="bc-name">Bamboo Shelf Organizer</div>
+        <div class="bc-price-row"><div class="bc-price">₱380</div><div class="bc-badge">−20%</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-5" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">💡</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">💡 Lighting</div>
+        <div class="bc-name">Solar-Powered Garden Lamp</div>
+        <div class="bc-price-row"><div class="bc-price">₱950</div><div class="bc-badge">New Arrival</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-6" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">🪴</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🪴 Home Decor</div>
+        <div class="bc-name">Rattan Planter</div>
+        <div class="bc-price-row"><div class="bc-price">₱1,200</div><div class="bc-badge">Top Pick</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY CHIPS -->
+<div style="max-width:1280px;margin:0 auto;padding:0 32px 40px;">
+  <div class="cat-feature-row">
+    <a class="cat-chip active" href="#"><span class="ce">✨</span> All Featured</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🏠</span> Home & Decor</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">💄</span> Beauty</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🌿</span> Health</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">👗</span> Fashion</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">💻</span> Technology</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🍜</span> Food</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🎨</span> Arts & Crafts</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">📚</span> Education</a>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS GRID -->
+<div class="section" style="padding-top:0">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🛍️ This Week's Lineup</div>
+      <h2 class="section-title">Featured <em>Products</em></h2>
+    </div>
+    <a class="view-all-link" href="imbento-category.html">See All 48 Products →</a>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card large" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#0F0A1E,#2D1B69)">
+        ⚠️
+        <div class="fc-badges"><div class="fc-badge top">⭐ Editor's Pick</div><div class="fc-badge sale">−42%</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">🏠 Home & Decor Maintenance</div>
+        <div class="fc-name">Safety Wet Floor Sign</div>
+        <div class="fc-desc">The only wet floor sign designed and manufactured right here in the Philippines. Made from recycled post-consumer plastic, now used in over 200 establishments nationwide.</div>
+        <div class="fc-stars">★★★★★ <span>(28 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> SafetyPro PH · Quezon City</div>
+        <div class="fc-footer">
+          <div><div class="fc-price-old">₱1,200</div><div class="fc-price">₱700</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5)">🌿
+        <div class="fc-badges"><div class="fc-badge top">Best Seller</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">🌿 Health & Wellness</div>
+        <div class="fc-name">Herbal Muscle Relief Balm</div>
+        <div class="fc-stars">★★★★★ <span>(64 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> HerbalPH · Davao</div>
+        <div class="fc-footer">
+          <div><div class="fc-price">₱450</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7)">💡
+        <div class="fc-badges"><div class="fc-badge new">New</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">💡 Lighting</div>
+        <div class="fc-name">Solar-Powered Garden Lamp</div>
+        <div class="fc-stars">★★★★★ <span>(22 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> SolarTech PH · Iloilo</div>
+        <div class="fc-footer">
+          <div><div class="fc-price">₱950</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA)">📦
+        <div class="fc-badges"><div class="fc-badge sale">−20%</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">📦 Storage & Organization</div>
+        <div class="fc-name">Bamboo Shelf Organizer Set</div>
+        <div class="fc-stars">★★★★★ <span>(56 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> BambooWorks PH · Cebu</div>
+        <div class="fc-footer">
+          <div><div class="fc-price-old">₱475</div><div class="fc-price">₱380</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#FDF2F8,#FBCFE8)">🌊
+        <div class="fc-badges"><div class="fc-badge top">Top Pick</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">💄 Beauty & Personal Care</div>
+        <div class="fc-name">Men's Prestige Perfume</div>
+        <div class="fc-stars">★★★★☆ <span>(39 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> ScentPH · Makati</div>
+        <div class="fc-footer">
+          <div><div class="fc-price-old">₱860</div><div class="fc-price">₱700</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASH DEAL BANNER -->
+<div style="padding:0 32px 60px;max-width:1280px;margin:0 auto;">
+  <div class="deal-banner">
+    <div class="deal-banner-left">
+      <div class="deal-eyebrow">⚡ Limited Time Deal</div>
+      <h2 class="deal-title">Flash Sale:<br><em>Shop & Save</em></h2>
+      <p class="deal-desc">Get an extra 10% off on top of already discounted featured products. This week only — don't miss out on these locally-made Filipino treasures.</p>
+      <div class="deal-code">
+        <div><div class="deal-code-label">Promo Code</div><div class="deal-code-val">PINOY2026</div></div>
+        <button class="deal-copy" onclick="copyCode()">Copy</button>
+      </div>
+    </div>
+    <div class="deal-right">
+      <div class="countdown">
+        <div class="cd-block"><div class="cd-num" id="cdH">11</div><div class="cd-label">Hours</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><div class="cd-num" id="cdM">47</div><div class="cd-label">Mins</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><div class="cd-num" id="cdS">33</div><div class="cd-label">Secs</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTOR STORIES -->
+<div class="section" style="padding-top:0">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🇵🇭 Behind the Products</div>
+      <h2 class="section-title">Inventor <em>Stories</em></h2>
+    </div>
+    <a class="view-all-link" href="imbento-affiliate.html">All Stories →</a>
+  </div>
+  <div class="story-grid">
+    <div class="story-card" onclick="window.location='imbento-product.html'">
+      <div class="story-img">🏭<div class="story-img-overlay"></div><div class="story-img-tag">📌 Cover Story</div></div>
+      <div class="story-body">
+        <div class="story-meta">🏠 Home & Decor · SafetyPro PH</div>
+        <div class="story-title">From a Garage Workshop to 200+ Establishments: The Story of the Filipino Wet Floor Sign</div>
+        <div class="story-excerpt">Lito Santos, a retired engineer from Quezon City, invented the Philippines' first locally-manufactured wet floor sign after seeing imported ones sell for triple the price. Today, his product is in schools, hospitals, and malls nationwide.</div>
+        <div class="story-footer">
+          <div class="story-inventor">
+            <div class="si-avatar">👨‍🔧</div>
+            <div><div class="si-name">Lito Santos</div><div class="si-loc">📍 Quezon City</div></div>
+          </div>
+          <a class="story-read-more" href="#">Read Story →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card" onclick="window.location='imbento-product.html'">
+      <div class="story-img">🌿<div class="story-img-overlay"></div><div class="story-img-tag">🌿 Health</div></div>
+      <div class="story-body">
+        <div class="story-meta">🌿 Health · HerbalPH</div>
+        <div class="story-title">How a Davao Herbalist Brought Her Lola's Recipe to Market</div>
+        <div class="story-excerpt">What started as a family remedy has become one of Imbento's top-selling health products — bottled, tested, and certified.</div>
+        <div class="story-footer">
+          <div class="story-inventor">
+            <div class="si-avatar">👩‍⚕️</div>
+            <div><div class="si-name">Ana Reyes</div><div class="si-loc">📍 Davao City</div></div>
+          </div>
+          <a class="story-read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card" onclick="window.location='imbento-product.html'">
+      <div class="story-img">💡<div class="story-img-overlay"></div><div class="story-img-tag">💡 Lighting</div></div>
+      <div class="story-body">
+        <div class="story-meta">💡 Lighting · SolarTech PH</div>
+        <div class="story-title">A Visayan Engineer's Solar-Powered Answer to Brownouts</div>
+        <div class="story-excerpt">Frustrated by frequent power outages in his neighborhood, Bert built a solar lamp that now lights up thousands of Filipino gardens.</div>
+        <div class="story-footer">
+          <div class="story-inventor">
+            <div class="si-avatar">👨‍💡</div>
+            <div><div class="si-name">Bert Alcantara</div><div class="si-loc">📍 Iloilo City</div></div>
+          </div>
+          <a class="story-read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP SELLERS -->
+<div class="section" style="padding-top:0;padding-bottom:80px">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🏪 Our Community</div>
+      <h2 class="section-title">Featured <em>Sellers</em></h2>
+    </div>
+    <a class="view-all-link" href="imbento-auth.html">Become a Seller →</a>
+  </div>
+  <div class="sellers-row">
+    <div class="seller-card"><div class="seller-avatar">🔧</div><div class="seller-name">SafetyPro PH</div><div class="seller-loc">📍 Quezon City</div><div class="seller-stats"><div class="ss"><strong>4.9★</strong>Rating</div><div class="ss"><strong>124</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🌿</div><div class="seller-name">HerbalPH</div><div class="seller-loc">📍 Davao City</div><div class="seller-stats"><div class="ss"><strong>4.8★</strong>Rating</div><div class="ss"><strong>89</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">☀️</div><div class="seller-name">SolarTech PH</div><div class="seller-loc">📍 Iloilo City</div><div class="seller-stats"><div class="ss"><strong>5.0★</strong>Rating</div><div class="ss"><strong>56</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🎋</div><div class="seller-name">BambooWorks PH</div><div class="seller-loc">📍 Cebu City</div><div class="seller-stats"><div class="ss"><strong>4.9★</strong>Rating</div><div class="ss"><strong>201</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🧹</div><div class="seller-name">CleanPH</div><div class="seller-loc">📍 Makati City</div><div class="seller-stats"><div class="ss"><strong>4.7★</strong>Rating</div><div class="ss"><strong>78</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🌺</div><div class="seller-name">ScentPH</div><div class="seller-loc">📍 Makati City</div><div class="seller-stats"><div class="ss"><strong>4.8★</strong>Rating</div><div class="ss"><strong>143</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon" style="background:var(--green)">✓</div>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+let cartCount=0;
+function addToCart(){cartCount++;document.getElementById('cartCount').textContent=cartCount;showToast('🛒 Added to cart!','green');}
+function wishItem(btn){const w=btn.textContent==='❤️';btn.textContent=w?'♡':'❤️';showToast(w?'Removed from wishlist':'❤️ Saved to wishlist',w?'red':'brand');}
+function showToast(msg,type='green'){const t=document.getElementById('toast');const ic=document.getElementById('toastIcon');ic.style.background=type==='green'?'var(--green)':type==='red'?'var(--red)':'var(--brand)';ic.textContent=type==='green'?'✓':type==='red'?'✕':'!';document.getElementById('toastMsg').textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);}
+function copyCode(){showToast('✅ Code PINOY2026 copied!','green');}
+let total=11*3600+47*60+33;
+function tick(){if(total<=0)return;total--;const h=Math.floor(total/3600);const m=Math.floor((total%3600)/60);const s=total%60;document.getElementById('cdH').textContent=String(h).padStart(2,'0');document.getElementById('cdM').textContent=String(m).padStart(2,'0');document.getElementById('cdS').textContent=String(s).padStart(2,'0');}
+setInterval(tick,1000);
+document.querySelectorAll('.cat-chip').forEach(chip=>{chip.addEventListener('click',function(e){if(this.getAttribute('href')==='#'){e.preventDefault();document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active');}});});
+</script>
+</body>
+</html>

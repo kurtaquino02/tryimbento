@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Featured – Imbento Masagana</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/featuredproducts.css">
+</head>
+<body>
+
+<div class="announce">🌟 &nbsp;Featured picks updated every week &nbsp;|&nbsp; Use code <strong>PINOY2026</strong> for 10% off</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="landingpage.html" class="logo">IMBENTO<span>.</span><br><small style="font-size:9px;font-weight:400;letter-spacing:0.2em;color:var(--muted)">MASAGANA</small></a>
+    <div class="search-bar">
+      <svg width="15" height="15" fill="none" stroke="#6B6280" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search Filipino-made products...">
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="window.location='#'">Login</button>
+      <button class="btn-solid" onclick="window.location='#'">Sign Up</button>
+      <button class="cart-btn" onclick="window.location='#'">
+        <svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <div class="cart-badge" id="cartCount">0</div>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="landingpage.html">🏠 Home</a>
+    <a href="wishlist.html">❤️ Wishlist</a>
+    <a href="orderhistory.html">📦 Track Order</a>
+    <a href="orderhistory.html">🕐 Order History</a>
+    <a href="#" class="active">⭐ Featured</a>
+    <a href="#">🔥 Best Sellers</a>
+    <a href="#">✨ New Products</a>
+    <a href="becomeaffiliate.html" class="verify-btn">✅ Verify Member</a>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-watermark">FEATURED</div>
+  <div class="masthead-inner">
+    <div class="masthead-label">⭐ Weekly Edition</div>
+    <div class="masthead-grid">
+      <div class="masthead-left">
+        <div class="issue-line">Vol. 08 · February 2026 · Issue #34</div>
+        <h1 class="masthead-title">The Best of<br><em>Filipino</em><br>Innovation</h1>
+        <p class="masthead-desc">Hand-picked every week by our editorial team — the most exciting, creative, and useful products made right here in the Philippines by our brilliant local inventors.</p>
+        <div class="masthead-meta">
+          <div class="meta-stat"><div class="meta-stat-num">34<sup>th</sup></div><div class="meta-stat-label">Weekly Edition</div></div>
+          <div class="meta-divider"></div>
+          <div class="meta-stat"><div class="meta-stat-num">18</div><div class="meta-stat-label">Products Curated</div></div>
+          <div class="meta-divider"></div>
+          <div class="meta-stat"><div class="meta-stat-num">6</div><div class="meta-stat-label">Inventor Stories</div></div>
+          <div class="meta-divider"></div>
+          <div class="meta-stat"><div class="meta-stat-num">3</div><div class="meta-stat-label">Flash Deals</div></div>
+        </div>
+      </div>
+      <div class="masthead-spotlight">
+        <div class="spotlight-card">
+          <div class="spotlight-badge">⭐ Editor's Pick</div>
+          <span class="spotlight-emoji">⚠️</span>
+          <div class="spotlight-info">
+            <div class="spotlight-cat">🏠 Home & Decor Maintenance</div>
+            <div class="spotlight-name">Safety Wet Floor Sign</div>
+            <div class="spotlight-seller">By SafetyPro PH · Quezon City</div>
+            <div class="spotlight-price-row">
+              <div><span class="spotlight-price">₱700</span><span class="spotlight-old">₱1,200</span></div>
+              <div class="spotlight-actions">
+                <button class="btn-wish-spot" onclick="wishItem(this)">♡</button>
+                <button class="btn-spotlight" onclick="addToCart()">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="edition-strip">
+  <div class="edition-ticker">
+    <span class="ticker-item">⭐ Editor's Pick: Safety Wet Floor Sign <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🏆 Best Seller: Herbal Muscle Balm <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🆕 New This Week: Solar Garden Lamp <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🔥 Flash Deal: 42% off Bamboo Organizer <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🇵🇭 500+ Filipino inventors and counting <span class="ticker-dot"></span></span>
+    <span class="ticker-item">💳 Free shipping above ₱999 <span class="ticker-dot"></span></span>
+    <span class="ticker-item">⭐ Editor's Pick: Safety Wet Floor Sign <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🏆 Best Seller: Herbal Muscle Balm <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🆕 New This Week: Solar Garden Lamp <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🔥 Flash Deal: 42% off Bamboo Organizer <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🇵🇭 500+ Filipino inventors and counting <span class="ticker-dot"></span></span>
+    <span class="ticker-item">💳 Free shipping above ₱999 <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- BENTO PICKS -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🎯 Curated Selection</div>
+      <h2 class="section-title">Picks of the <em>Week</em></h2>
+    </div>
+    <a class="view-all-link" href="#">Browse All Products →</a>
+  </div>
+  <div class="bento-grid">
+    <div class="bento-card bento-1" onclick="window.location='#'">
+      <span class="bc-emoji">⚠️</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🏠 Home & Decor</div>
+        <div class="bc-name">Safety Wet Floor Sign</div>
+        <div class="bc-price-row"><div class="bc-price">₱700</div><div class="bc-badge">−42%</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-2" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">🌿</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🌿 Health</div>
+        <div class="bc-name">Herbal Muscle Balm</div>
+        <div class="bc-price-row"><div class="bc-price">₱450</div><div class="bc-badge">Best Seller</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-3" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">🧹</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🧹 Cleaning</div>
+        <div class="bc-name">Eco Mop Set</div>
+        <div class="bc-price-row"><div class="bc-price">₱550</div><div class="bc-badge">New</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-4" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">📦</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">📦 Storage</div>
+        <div class="bc-name">Bamboo Shelf Organizer</div>
+        <div class="bc-price-row"><div class="bc-price">₱380</div><div class="bc-badge">−20%</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-5" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">💡</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">💡 Lighting</div>
+        <div class="bc-name">Solar-Powered Garden Lamp</div>
+        <div class="bc-price-row"><div class="bc-price">₱950</div><div class="bc-badge">New Arrival</div></div>
+      </div>
+    </div>
+    <div class="bento-card bento-6" onclick="window.location='imbento-product.html'">
+      <span class="bc-emoji">🪴</span>
+      <div class="bc-overlay"></div>
+      <button class="bc-cta" onclick="event.stopPropagation();addToCart()">Shop Now →</button>
+      <div class="bc-content">
+        <div class="bc-eyebrow">🪴 Home Decor</div>
+        <div class="bc-name">Rattan Planter</div>
+        <div class="bc-price-row"><div class="bc-price">₱1,200</div><div class="bc-badge">Top Pick</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY CHIPS -->
+<div style="max-width:1280px;margin:0 auto;padding:0 32px 40px;">
+  <div class="cat-feature-row">
+    <a class="cat-chip active" href="#"><span class="ce">✨</span> All Featured</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🏠</span> Home & Decor</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">💄</span> Beauty</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🌿</span> Health</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">👗</span> Fashion</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">💻</span> Technology</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🍜</span> Food</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">🎨</span> Arts & Crafts</a>
+    <a class="cat-chip" href="imbento-category.html"><span class="ce">📚</span> Education</a>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS GRID -->
+<div class="section" style="padding-top:0">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🛍️ This Week's Lineup</div>
+      <h2 class="section-title">Featured <em>Products</em></h2>
+    </div>
+    <a class="view-all-link" href="imbento-category.html">See All 48 Products →</a>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card large" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#0F0A1E,#2D1B69)">
+        ⚠️
+        <div class="fc-badges"><div class="fc-badge top">⭐ Editor's Pick</div><div class="fc-badge sale">−42%</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">🏠 Home & Decor Maintenance</div>
+        <div class="fc-name">Safety Wet Floor Sign</div>
+        <div class="fc-desc">The only wet floor sign designed and manufactured right here in the Philippines. Made from recycled post-consumer plastic, now used in over 200 establishments nationwide.</div>
+        <div class="fc-stars">★★★★★ <span>(28 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> SafetyPro PH · Quezon City</div>
+        <div class="fc-footer">
+          <div><div class="fc-price-old">₱1,200</div><div class="fc-price">₱700</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5)">🌿
+        <div class="fc-badges"><div class="fc-badge top">Best Seller</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">🌿 Health & Wellness</div>
+        <div class="fc-name">Herbal Muscle Relief Balm</div>
+        <div class="fc-stars">★★★★★ <span>(64 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> HerbalPH · Davao</div>
+        <div class="fc-footer">
+          <div><div class="fc-price">₱450</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7)">💡
+        <div class="fc-badges"><div class="fc-badge new">New</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">💡 Lighting</div>
+        <div class="fc-name">Solar-Powered Garden Lamp</div>
+        <div class="fc-stars">★★★★★ <span>(22 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> SolarTech PH · Iloilo</div>
+        <div class="fc-footer">
+          <div><div class="fc-price">₱950</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA)">📦
+        <div class="fc-badges"><div class="fc-badge sale">−20%</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">📦 Storage & Organization</div>
+        <div class="fc-name">Bamboo Shelf Organizer Set</div>
+        <div class="fc-stars">★★★★★ <span>(56 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> BambooWorks PH · Cebu</div>
+        <div class="fc-footer">
+          <div><div class="fc-price-old">₱475</div><div class="fc-price">₱380</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card" onclick="window.location='imbento-product.html'">
+      <div class="fc-img" style="background:linear-gradient(135deg,#FDF2F8,#FBCFE8)">🌊
+        <div class="fc-badges"><div class="fc-badge top">Top Pick</div></div>
+        <div class="fc-hover-btns"><button class="fc-hover-btn" onclick="wishItem(this);event.stopPropagation()">♡</button><button class="fc-hover-btn" onclick="event.stopPropagation();showToast('Quick view coming soon','brand')">👁</button></div>
+      </div>
+      <div class="fc-info">
+        <div class="fc-cat">💄 Beauty & Personal Care</div>
+        <div class="fc-name">Men's Prestige Perfume</div>
+        <div class="fc-stars">★★★★☆ <span>(39 reviews)</span></div>
+        <div class="fc-seller"><div class="fc-seller-dot"></div> ScentPH · Makati</div>
+        <div class="fc-footer">
+          <div><div class="fc-price-old">₱860</div><div class="fc-price">₱700</div></div>
+          <button class="fc-add-btn" onclick="addToCart();event.stopPropagation()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASH DEAL BANNER -->
+<div style="padding:0 32px 60px;max-width:1280px;margin:0 auto;">
+  <div class="deal-banner">
+    <div class="deal-banner-left">
+      <div class="deal-eyebrow">⚡ Limited Time Deal</div>
+      <h2 class="deal-title">Flash Sale:<br><em>Shop & Save</em></h2>
+      <p class="deal-desc">Get an extra 10% off on top of already discounted featured products. This week only — don't miss out on these locally-made Filipino treasures.</p>
+      <div class="deal-code">
+        <div><div class="deal-code-label">Promo Code</div><div class="deal-code-val">PINOY2026</div></div>
+        <button class="deal-copy" onclick="copyCode()">Copy</button>
+      </div>
+    </div>
+    <div class="deal-right">
+      <div class="countdown">
+        <div class="cd-block"><div class="cd-num" id="cdH">11</div><div class="cd-label">Hours</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><div class="cd-num" id="cdM">47</div><div class="cd-label">Mins</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><div class="cd-num" id="cdS">33</div><div class="cd-label">Secs</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTOR STORIES -->
+<div class="section" style="padding-top:0">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🇵🇭 Behind the Products</div>
+      <h2 class="section-title">Inventor <em>Stories</em></h2>
+    </div>
+    <a class="view-all-link" href="becomeaffiliate.html">All Stories →</a>
+  </div>
+  <div class="story-grid">
+    <div class="story-card" onclick="window.location='imbento-product.html'">
+      <div class="story-img">🏭<div class="story-img-overlay"></div><div class="story-img-tag">📌 Cover Story</div></div>
+      <div class="story-body">
+        <div class="story-meta">🏠 Home & Decor · SafetyPro PH</div>
+        <div class="story-title">From a Garage Workshop to 200+ Establishments: The Story of the Filipino Wet Floor Sign</div>
+        <div class="story-excerpt">Lito Santos, a retired engineer from Quezon City, invented the Philippines' first locally-manufactured wet floor sign after seeing imported ones sell for triple the price. Today, his product is in schools, hospitals, and malls nationwide.</div>
+        <div class="story-footer">
+          <div class="story-inventor">
+            <div class="si-avatar">👨‍🔧</div>
+            <div><div class="si-name">Lito Santos</div><div class="si-loc">📍 Quezon City</div></div>
+          </div>
+          <a class="story-read-more" href="#">Read Story →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card" onclick="window.location='imbento-product.html'">
+      <div class="story-img">🌿<div class="story-img-overlay"></div><div class="story-img-tag">🌿 Health</div></div>
+      <div class="story-body">
+        <div class="story-meta">🌿 Health · HerbalPH</div>
+        <div class="story-title">How a Davao Herbalist Brought Her Lola's Recipe to Market</div>
+        <div class="story-excerpt">What started as a family remedy has become one of Imbento's top-selling health products — bottled, tested, and certified.</div>
+        <div class="story-footer">
+          <div class="story-inventor">
+            <div class="si-avatar">👩‍⚕️</div>
+            <div><div class="si-name">Ana Reyes</div><div class="si-loc">📍 Davao City</div></div>
+          </div>
+          <a class="story-read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card" onclick="window.location='imbento-product.html'">
+      <div class="story-img">💡<div class="story-img-overlay"></div><div class="story-img-tag">💡 Lighting</div></div>
+      <div class="story-body">
+        <div class="story-meta">💡 Lighting · SolarTech PH</div>
+        <div class="story-title">A Visayan Engineer's Solar-Powered Answer to Brownouts</div>
+        <div class="story-excerpt">Frustrated by frequent power outages in his neighborhood, Bert built a solar lamp that now lights up thousands of Filipino gardens.</div>
+        <div class="story-footer">
+          <div class="story-inventor">
+            <div class="si-avatar">👨‍💡</div>
+            <div><div class="si-name">Bert Alcantara</div><div class="si-loc">📍 Iloilo City</div></div>
+          </div>
+          <a class="story-read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP SELLERS -->
+<div class="section" style="padding-top:0;padding-bottom:80px">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">🏪 Our Community</div>
+      <h2 class="section-title">Featured <em>Sellers</em></h2>
+    </div>
+    <a class="view-all-link" href="imbento-auth.html">Become a Seller →</a>
+  </div>
+  <div class="sellers-row">
+    <div class="seller-card"><div class="seller-avatar">🔧</div><div class="seller-name">SafetyPro PH</div><div class="seller-loc">📍 Quezon City</div><div class="seller-stats"><div class="ss"><strong>4.9★</strong>Rating</div><div class="ss"><strong>124</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🌿</div><div class="seller-name">HerbalPH</div><div class="seller-loc">📍 Davao City</div><div class="seller-stats"><div class="ss"><strong>4.8★</strong>Rating</div><div class="ss"><strong>89</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">☀️</div><div class="seller-name">SolarTech PH</div><div class="seller-loc">📍 Iloilo City</div><div class="seller-stats"><div class="ss"><strong>5.0★</strong>Rating</div><div class="ss"><strong>56</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🎋</div><div class="seller-name">BambooWorks PH</div><div class="seller-loc">📍 Cebu City</div><div class="seller-stats"><div class="ss"><strong>4.9★</strong>Rating</div><div class="ss"><strong>201</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🧹</div><div class="seller-name">CleanPH</div><div class="seller-loc">📍 Makati City</div><div class="seller-stats"><div class="ss"><strong>4.7★</strong>Rating</div><div class="ss"><strong>78</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+    <div class="seller-card"><div class="seller-avatar">🌺</div><div class="seller-name">ScentPH</div><div class="seller-loc">📍 Makati City</div><div class="seller-stats"><div class="ss"><strong>4.8★</strong>Rating</div><div class="ss"><strong>143</strong>Sales</div></div><div class="seller-badge">✅ Verified</div></div>
+  </div>
+</div>
+
+<div class="test">
+  <div class="test-inner">
+  </div>
+</div>
+
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-card">
+      <div class="trust-icon">🛡️</div>
+      <div class="trust-text">
+        <h4>Buyer Protection</h4>
+        <p>Every purchase is protected. Get a full refund if your item doesn't arrive or isn't as described.</p>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">🔄</div>
+      <div class="trust-text">
+        <h4>Easy Returns</h4>
+        <p>Changed your mind? Return within 7 days for a no-hassle refund or exchange.</p>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">💬</div>
+      <div class="trust-text">
+        <h4>24/7 Support</h4>
+        <p>Our dedicated support team is always ready to assist you, anytime you need help.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="landingpage.html" class="logo" style="color:white">IMBENTO<span style="color:var(--gold)">.</span></a>
+        <p>Imbento Masagana is the premier online platform dedicated exclusively to Filipino-invented and locally made products. Supporting Filipino innovation, one product at a time.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address">
+          <button>Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Return Policy</a>
+        <a href="#">Support Policy</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Blog</a>
+        <a href="becomeaffiliate.html">Become a Seller</a>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="featuredproducts.html">Featured Products</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Flash Deals</a>
+        <a href="#">All Categories</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <div class="contact-item"><span class="ci">📍</span><span>Unit 503 JMJ Building Pat Antonio Sta Mesa Manila</span></div>
+        <div class="contact-item"><span class="ci">📞</span><span>(02) 8664-3183</span></div>
+        <div class="contact-item"><span class="ci">✉️</span><span><a href="mailto:support@imbento.ph" class="__cf_email__">support@imbento.ph</a></span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Imbento Masagana. All rights reserved.</p>
+      <div class="seller-links">
+        <a href="#">Login as Seller</a>
+        <a href="becomeaffiliate.html">Become a Seller</a>
+        <a href="becomeaffiliate.html">Be an Affiliate Partner</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon" style="background:var(--green)">✓</div>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+let cartCount=0;
+function addToCart(){cartCount++;document.getElementById('cartCount').textContent=cartCount;showToast('🛒 Added to cart!','green');}
+function wishItem(btn){const w=btn.textContent==='❤️';btn.textContent=w?'♡':'❤️';showToast(w?'Removed from wishlist':'❤️ Saved to wishlist',w?'red':'brand');}
+function showToast(msg,type='green'){const t=document.getElementById('toast');const ic=document.getElementById('toastIcon');ic.style.background=type==='green'?'var(--green)':type==='red'?'var(--red)':'var(--brand)';ic.textContent=type==='green'?'✓':type==='red'?'✕':'!';document.getElementById('toastMsg').textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);}
+function copyCode(){showToast('✅ Code PINOY2026 copied!','green');}
+let total=11*3600+47*60+33;
+function tick(){if(total<=0)return;total--;const h=Math.floor(total/3600);const m=Math.floor((total%3600)/60);const s=total%60;document.getElementById('cdH').textContent=String(h).padStart(2,'0');document.getElementById('cdM').textContent=String(m).padStart(2,'0');document.getElementById('cdS').textContent=String(s).padStart(2,'0');}
+setInterval(tick,1000);
+document.querySelectorAll('.cat-chip').forEach(chip=>{chip.addEventListener('click',function(e){if(this.getAttribute('href')==='#'){e.preventDefault();document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active');}});});
+</script>
+</body>
+</html>
